@@ -1,0 +1,6 @@
+timezone: America/Los_Angeles
+future: true
+exclude: [README.md]
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post, permalink: "/posts/:title/" }

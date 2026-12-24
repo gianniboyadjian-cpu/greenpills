@@ -1,0 +1,38 @@
+:root{--bg:#9ACD32;--ink:#000;--link:#0b00a5;--field:#fff}
+:root:has(#e-kinari:checked){--bg:#FBF4F5}
+:root:has(#e-sakura:checked){--bg:#F4C8E2}
+:root:has(#e-tetsukon:checked){--bg:#284860;--ink:#fff;--link:#fff;--field:#1b3143;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;padding:12px;background:var(--bg);color:var(--ink);font:17px/1.5 "Times New Roman",Times,serif}
+main{max-width:640px;margin:0 auto;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+a{color:var(--link)}
+.box{border:1px solid var(--ink);padding:14px;margin:0}
+.bar,.meta{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+nav{display:flex;gap:14px;flex-wrap:wrap}
+.meta{margin:0 0 10px;font-size:14px}
+h1{font-size:28px;font-weight:400;margin:0 0 8px}
+p:last-child{margin-bottom:0}
+button,.button{display:inline-block;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--ink);padding:4px 14px;text-decoration:none;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+button:active,.button:active{box-shadow:none;transform:translate(3px,3px)}
+.list{list-style:none;margin:0;padding:0}
+.list a{display:flex;justify-content:space-between;border-top:1px solid;padding:8px 0}
+.poem{white-space:pre-wrap}
+summary{cursor:pointer}
+figure{margin:0}
+figure img{display:block;max-width:100%;max-height:70vh;margin:0 auto 8px}
+figcaption{font-size:14px;overflow-wrap:anywhere}
+.word{font-size:40px;margin:0}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--ink);background:var(--field);color:var(--ink);resize:vertical}
+.field{display:block;margin-top:10px}
+.field input{display:block;width:100%;font:inherit;padding:6px 10px;border:1px solid var(--ink);background:var(--field);color:var(--ink)}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.policy{display:block}
+.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.swatches label{position:relative;cursor:pointer;display:grid}
+.swatches input{position:absolute;opacity:0}
+.swatches span{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;min-height:96px;padding:8px 4px;background:var(--c);color:var(--f);border:1px solid var(--ink);font-size:13px;line-height:1.25}
+.swatches i{font-style:normal}
+.swatches input:checked+span{box-shadow:4px 4px 0 var(--ink)}
+.swatches input:focus-visible+span{outline:2px solid var(--link);outline-offset:3px}
+@media (max-width:540px){.swatches{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.box>p:first-child{margin-top:0}

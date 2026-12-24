@@ -1,0 +1,12 @@
+---
+layout: default
+title: archive
+---
+<section class="box">
+  <p class="meta"><span>archive</span></p>
+  <ul class="list">
+  {% for p in site.posts %}
+    <li><a href="{{ p.url }}"><span>{{ forloop.rindex | prepend: "00" | slice: -3, 3 }} · {{ p.title | escape }}</span><span>▶</span></a></li>
+  {% endfor %}
+  </ul>
+</section>

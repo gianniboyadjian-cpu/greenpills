@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}green pills</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+<header class="box bar">
+  <a href="/"><b>green pills</b></a>
+  <nav><a href="/prompt.html">write something</a> <a href="/archive.html">archive</a> <a href="/about.html">about</a></nav>
+</header>
+{{ content }}
+<footer class="box">
+  <div class="swatches"><label style="--c:#9ACD32;--f:#000"><input type="radio" name="energy" id="e-moegi" checked><span><i>萌黄</i><i>Moegi</i><i>Sprouting green</i></span></label><label style="--c:#FBF4F5;--f:#000"><input type="radio" name="energy" id="e-kinari"><span><i>生成色</i><i>Kinari-iro</i><i>Dough</i></span></label><label style="--c:#F4C8E2;--f:#000"><input type="radio" name="energy" id="e-sakura"><span><i>桜色 / 薄桜</i><i>Sakura-iro / Usu-zakura</i><i>Cherry blossom pink</i></span></label><label style="--c:#284860;--f:#fff"><input type="radio" name="energy" id="e-tetsukon"><span><i>鉄紺藍</i><i>Tetsukon-ai</i><i>Iron Navy</i></span></label></div>
+</footer>
+</main>
+{% if page.script %}<script src="{{ page.script }}"></script>
+{% endif %}</body>
+</html>

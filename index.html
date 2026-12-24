@@ -1,0 +1,23 @@
+---
+layout: default
+---
+{% assign latest = site.posts.first %}
+{% if latest %}
+<section class="box">
+  <p class="meta"><span>this week</span><span>no. {{ site.posts.size | prepend: "00" | slice: -3, 3 }}</span></p>
+  <h1><a href="{{ latest.url }}">{{ latest.title | escape }}</a></h1>
+  {% assign lines = latest.content | split: "
+" %}
+  <div class="poem">{% for line in lines limit: 3 %}{{ line | escape }}
+{% endfor %}</div>
+</section>
+{% endif %}
+
+<section class="box">
+  <p class="meta"><span>your turn</span></p>
+  <p><a class="button" href="/prompt.html">pull an image and write</a></p>
+</section>
+
+<section class="box">
+  <p>Green Pills is a local scene zine focused on SoCal creations with a fascination for pop culture.</p>
+</section>

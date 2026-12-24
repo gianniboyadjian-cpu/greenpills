@@ -1,0 +1,10 @@
+---
+layout: default
+---
+{% for p in site.posts %}{% if p.url == page.url %}{% assign number = forloop.rindex %}{% endif %}{% endfor %}
+<article class="box">
+  <p class="meta"><span>no. {{ number | prepend: "00" | slice: -3, 3 }}</span><span>{{ page.date | date: "%B %-d, %Y" }}</span></p>
+  <h1>{{ page.title | escape }}</h1>
+  <div class="poem">{{ content | escape }}</div>
+  {% if page.note %}<details><summary>margin note</summary><p>{{ page.note | escape }}</p></details>{% endif %}
+</article>

@@ -1,0 +1,34 @@
+---
+layout: default
+title: write something
+script: /prompt.js
+---
+<section class="box">
+  <p class="meta"><span>write something</span></p>
+  <p>Start from this image. A poem, a short story, an essay, a personal story.</p>
+  <figure>
+    <img id="image" alt="" hidden>
+    <figcaption id="credit" aria-live="polite">pulling an image from are.na…</figcaption>
+  </figure>
+  <p><button id="again" type="button">another image</button></p>
+  <noscript><p>This page needs JavaScript to pull images.</p></noscript>
+</section>
+
+<section class="box">
+  <p class="meta"><span>extra credit (optional)</span></p>
+  <p class="word" id="word">…</p>
+  <p><button id="newword" type="button">another word</button></p>
+</section>
+
+<form class="box" id="submission" method="post">
+  <p class="meta"><label for="draft">your draft</label><span>saved in this browser until you submit</span></p>
+  <textarea id="draft" name="writing" rows="12" required></textarea>
+  <label class="field">name <input name="name" autocomplete="name" required></label>
+  <label class="field">socials (optional) <input name="socials"></label>
+  <label class="field">email for contact <input type="email" name="email" autocomplete="email" required></label>
+  <input type="hidden" name="image">
+  <input type="hidden" name="word">
+  <p class="actions"><button type="submit">submit</button> <button id="save" type="button">download as .txt</button></p>
+  <p id="status" role="status"></p>
+  <p class="meta policy">By submitting written work to this website, you consent to featuring your work in future issues of Green Pills and other features.</p>
+</form>

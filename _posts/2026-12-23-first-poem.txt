@@ -1,0 +1,5 @@
+---
+title: "[ poem title ]"
+---
+[ paste your poem here.
+line breaks and     spacing are kept. ]
