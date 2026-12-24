@@ -1,10 +1,11 @@
-// EDIT THESE TWO LISTS.
-// Channel slug = last part of the channel URL: are.na/your-name/THIS-PART (public channels only).
-const CHANNELS = ["arena-influences"];
-const WORDS = ["threshold", "salt", "receipt", "orchard", "static", "key", "window", "borrowed"];
+// Are.na channel slugs (the last part of the channel URL). Channels must not be private.
+const CHANNELS = ["write-something-v-1"];
+const WORD_CHANNEL = "write-something-words";
+// Used only while the word channel is empty or unreachable.
+let WORDS = ["threshold", "salt", "receipt", "orchard", "static", "key", "window", "borrowed"];
 
 // Paste your form service link between the quotes to turn on submissions (e.g. https://formspree.io/f/abc123).
-const SUBMIT_URL = "";
+const SUBMIT_URL = "https://formspree.io/f/mwlbwdnj";
 
 const API = "https://api.are.na/v3";
 const PER = 50;
@@ -27,7 +28,8 @@ async function randomImage() {
     const n = 1 + Math.floor(Math.random() * pages[slug]);
     const res = n === 1 && first ? first : await get(url(n));
     const images = res.data.filter(b => b.type === "Image" && b.image);
-    if (images.length) return { block: pick(images), slug };
+    if (images.length) const others = images.filter(b => b.image.medium.src !== $("image").getAttribute("src"));
+      return { block: pick(others.length ? others : images), slug };
   }
   throw new Error("no images");
 }
@@ -54,7 +56,25 @@ async function show() {
 
 function newWord() {
   const current = $("word").textContent;
-  $("word").textContent = pick(WORDS.filter(w => w !== current));
+  $("word").textContent = pick(WORDS.filter(w => w !== current)) || WORDS[0];
+}
+
+// Each Text block in the word channel can hold one word, or several separated by commas or new lines.
+async function loadWords() {
+  try {
+    const found = [];
+    let page = 1;
+    while (page) {
+      const res = await get(`/channels/${WORD_CHANNEL}/contents?per=100&page=${page}`);
+      for (const b of res.data.filter(b => b.type === "Text")) {
+        const text = b.content?.plain || b.content?.markdown || "";
+        found.push(...text.split(/[,\n]/).map(w => w.trim()).filter(Boolean));
+      }
+      page = res.meta.next_page;
+    }
+    if (found.length) WORDS = found;
+  } catch (e) {}
+  newWord();
 }
 
 $("again").onclick = show;
@@ -92,5 +112,5 @@ $("submission").onsubmit = async event => {
   }
   button.disabled = false;
 };
-newWord();
+loadWords();
 show();
