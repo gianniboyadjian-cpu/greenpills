@@ -28,8 +28,10 @@ async function randomImage() {
     const n = 1 + Math.floor(Math.random() * pages[slug]);
     const res = n === 1 && first ? first : await get(url(n));
     const images = res.data.filter(b => b.type === "Image" && b.image);
-    if (images.length) const others = images.filter(b => b.image.medium.src !== $("image").getAttribute("src"));
+    if (images.length) {
+      const others = images.filter(x => x.image.medium.src !== $("image").getAttribute("src"));
       return { block: pick(others.length ? others : images), slug };
+    }
   }
   throw new Error("no images");
 }
